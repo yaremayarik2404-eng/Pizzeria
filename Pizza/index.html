@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Jolly+Lodger&display=swap');
+    </style>
+</head>
+<body>
+    <header>
+        <div class="intro ">
+            <div class="contIntro animateIntro">
+                <div class="introText">
+                    <p class="wellcome">Pizza</p>
+                </div>
+                <div class="reviewGame">
+                    <p class="review">Гра «Конструктор піци» — це інтерактивний веб-симулятор та інструмент для замовлення, де користувач власноруч створює ідеальну страву через візуальний інтерфейс. У процесі гри ви обираєте тип і розмір тіста, додаєте соуси та накладаєте різноманітні інгредієнти, як-от сири, м’ясо чи овочі, спостерігаючи за миттєвою зміною вигляду піци на екрані завдяки динамічному оновленню шарів зображення.</p>
+                </div>
+                
+            </div>
+            
+        </div>
+        
+    </header>
+    <main class="main">
+            <div class="placeWhereOrdersArePlaced">
+                <div class="order-card">
+                    <div class="buyer-avatar" id="buyer-emoji">👤</div>
+                    <div class="order-details">
+                        <h4 id="buyer-name">Очікування замовлення...</h4>
+                        <p class="buyer-wanna" id="buyer-wanna">Натисніть на Pizza, щоб почати</p>
+                        <div class="order-status">Статус: Очікування...</div>
+                        <div class="buyer-meta">
+                            <span id="buyer-favorite"></span>
+                        </div>
+                    </div>
+                    <button class="next-order-btn">Новий клієнт</button>
+                </div>
+            </div>
+
+            
+            <div class="contForRecipeBook">
+                <div class="recipeBook" id="recipeBookContainer">
+                    </div>
+            </div>
+
+            <div class="contToTakePizza">
+                
+            </div>
+
+            <div class="contPizza">
+                <div class="pizza-container">
+                    <div class="layer base-dough"></div>
+                    
+                    <div class="layer sauce-layer" id="sauce"></div>
+                    
+                    <div class="layer ingredients-container" id="ingredients"></div>
+                </div>
+                
+                <div class="pizzaPrice">
+                    <p>9.99$</p>
+                </div>
+            </div>
+            <div class="contForBuy">
+                <div class="categorogy">
+                        <section class="controls-section">
+                        <!-- Extra Options -->
+                        <div class="options-panel">
+                            <h3 class="panel-title">Extra Options</h3>
+                            <div class="options-grid">
+                                <div class="option-item" data-option="tomatoes" data-price="1.50">
+                                    <span class="option-emoji">🍅</span>
+                                    <span class="option-name">Tomato</span>
+                                    <span class="option-price">+$4.50</span>
+                                </div>
+                                <div class="option-item" data-option="black-crust" data-price="1.50">
+                                    <span class="option-emoji">⚫</span>
+                                    <span class="option-name">Black Crust</span>
+                                    <span class="option-price">+$1.50</span>
+                                </div>
+                                <div class="option-item" data-option="double-cheese" data-price="2.50">
+                                    <span class="option-emoji">🧀</span>
+                                    <span class="option-name">Double Cheese</span>
+                                    <span class="option-price">+$2.50</span>
+                                </div>
+                                <div class="option-item" data-option="extra-cheese" data-price="1.99">
+                                    <span class="option-emoji">🧀</span>
+                                    <span class="option-name">Extra Cheese</span>
+                                    <span class="option-price">+$1.99</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ingredient Categories -->
+                        <div class="categories-panel">
+                            <h3 class="panel-title">Ingredients</h3>
+                        
+                            <div class="category-tabs">
+                                <button class="category-tab active" data-category="vegetables">
+                                    <span class="tab-emoji">🥕</span>
+                                    <span>Vegetables</span>
+                                </button>
+                                <button class="category-tab" data-category="meat">
+                                    <span class="tab-emoji">🥓</span>
+                                    <span>Meat</span>
+                                </button>
+                                <button class="category-tab" data-category="cheese">
+                                    <span class="tab-emoji">🧀</span>
+                                    <span>Cheese</span>
+                                </button>
+                            </div>
+                        
+                            <div class="ingredients-container">
+                                <!-- Vegetables -->
+                                <div class="ingredients-grid active" data-category="vegetables">
+                                    <div class="ingredient-item" data-ingredient="tomato" data-price="0.99">
+                                        <div class="ingredient-visual tomato"></div>
+                                        <span class="ingredient-name">Tomato</span>
+                                        <span class="ingredient-price">$0.99</span>
+                                        <span class="ingredient-weight">1 g</span>
+                                    </div>
+                                    <div class="ingredient-item" data-ingredient="mushroom" data-price="1.49">
+                                        <div class="ingredient-visual mushroom"></div>
+                                        <span class="ingredient-name">Mushroom</span>
+                                        <span class="ingredient-price">$1.49</span>
+                                        <span class="ingredient-weight">10 g</span>
+                                    </div>
+                                    <div class="ingredient-item" data-ingredient="bell-pepper" data-price="1.29">
+                                        <div class="ingredient-visual bell-pepper"></div>
+                                        <span class="ingredient-name">Bell Pepper</span>
+                                        <span class="ingredient-price">$1.29</span>
+                                        <span class="ingredient-weight">10 g</span>
+                                    </div>
+                                    <div class="ingredient-item" data-ingredient="onion" data-price="0.79">
+                                        <div class="ingredient-visual onion"></div>
+                                        <span class="ingredient-name">Onion</span>
+                                        <span class="ingredient-price">$0.79</span>
+                                        <span class="ingredient-weight">5 g</span>
+                                    </div>
+                                    <div class="ingredient-item" data-ingredient="olive" data-price="1.99">
+                                        <div class="ingredient-visual olive"></div>
+                                        <span class="ingredient-name">Olive</span>
+                                        <span class="ingredient-price">$1.99</span>
+                                        <span class="ingredient-weight">5 g</span>
+                                    </div>
+                                </div>
+
+                                <div class="ingredients-grid" data-category="meat">
+                                    <div class="ingredient-item" data-ingredient="pepperoni" data-price="2.99">
+                                        <div class="ingredient-visual pepperoni"></div>
+                                        <span class="ingredient-name">Pepperoni</span>
+                                        <span class="ingredient-price">$2.99</span>
+                                        <span class="ingredient-weight">15 g</span>
+                                    </div>
+                                    <div class="ingredient-item" data-ingredient="sausage" data-price="3.49">
+                                        <div class="ingredient-visual sausage"></div>
+                                        <span class="ingredient-name">Sausage</span>
+                                        <span class="ingredient-price">$3.49</span>
+                                        <span class="ingredient-weight">20 g</span>
+                                    </div>
+                                    <div class="ingredient-item" data-ingredient="bacon" data-price="3.99">
+                                        <div class="ingredient-visual bacon"></div>
+                                        <span class="ingredient-name">Bacon</span>
+                                        <span class="ingredient-price">$3.99</span>
+                                        <span class="ingredient-weight">15 g</span>
+                                    </div>
+                                    <div class="ingredient-item" data-ingredient="ham" data-price="2.79">
+                                        <div class="ingredient-visual ham"></div>
+                                        <span class="ingredient-name">Ham</span>
+                                        <span class="ingredient-price">$2.79</span>
+                                        <span class="ingredient-weight">20 g</span>
+                                    </div>
+                                </div>
+
+                                <div class="ingredients-grid" data-category="cheese">
+                                    <div class="ingredient-item" data-ingredient="mozzarella" data-price="1.99">
+                                        <div class="ingredient-visual mozzarella"></div>
+                                        <span class="ingredient-name">Mozzarella</span>
+                                        <span class="ingredient-price">$1.99</span>
+                                        <span class="ingredient-weight">30 g</span>
+                                    </div>
+                                    <div class="ingredient-item" data-ingredient="parmesan" data-price="2.49">
+                                        <div class="ingredient-visual parmesan"></div>
+                                        <span class="ingredient-name">Parmesan</span>
+                                        <span class="ingredient-price">$2.49</span>
+                                        <span class="ingredient-weight">10 g</span>
+                                    </div>
+                                    <div class="ingredient-item" data-ingredient="goat-cheese" data-price="3.99">
+                                        <div class="ingredient-visual goat-cheese"></div>
+                                        <span class="ingredient-name">Goat Cheese</span>
+                                        <span class="ingredient-price">$3.99</span>
+                                        <span class="ingredient-weight">20 g</span>
+                                    </div>
+                                </div>                 </div>
+                    </section>
+                </div>
+                
+            </div>
+    </main>
+    <script src="./main.js"></script>
+</body>
+</html>
